@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gameops-analytics"
+version = "0.1.0"
+description = "Automated Python and SQLite analytics pipeline for synthetic game telemetry."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Portfolio Project" }]
+dependencies = []
+
+[project.scripts]
+gameops-analytics = "gameops_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

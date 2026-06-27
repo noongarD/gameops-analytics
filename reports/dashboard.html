@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameOps Analytics Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #16212b;
+      --muted: #607080;
+      --line: #d9e1e8;
+      --panel: #ffffff;
+      --bg: #f5f7fa;
+      --teal: #007a78;
+      --amber: #b66a00;
+      --coral: #c74e42;
+      --violet: #6251b5;
+      --green: #297c4d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      letter-spacing: 0;
+    }
+    header {
+      background: #101820;
+      color: white;
+      padding: 26px 36px 30px;
+      border-bottom: 5px solid var(--teal);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 34px; line-height: 1.08; font-weight: 760; }
+    h2 { font-size: 20px; margin-bottom: 16px; }
+    h3 { font-size: 14px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .subhead { margin-top: 8px; color: #c8d3dc; font-size: 15px; }
+    main { max-width: 1220px; margin: 0 auto; padding: 24px; }
+    .grid { display: grid; gap: 16px; }
+    .metrics { grid-template-columns: repeat(5, minmax(150px, 1fr)); margin-bottom: 20px; }
+    .two-col { grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(17, 30, 43, .06);
+    }
+    .metric-value { font-size: 28px; font-weight: 760; line-height: 1.15; }
+    .metric-detail { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 4px; }
+    .step {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 12px;
+      min-height: 76px;
+      background: #fbfcfd;
+    }
+    .step strong { display: block; font-size: 14px; margin-bottom: 5px; }
+    .step span { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .chart { width: 100%; height: 260px; display: block; }
+    .legend { display: flex; gap: 18px; margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px 8px; text-align: left; white-space: nowrap; }
+    th { color: var(--muted); font-weight: 680; background: #f8fafc; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 88px; gap: 10px; align-items: center; margin: 11px 0; font-size: 13px; }
+    .bar-track { height: 12px; background: #e8edf2; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--amber); border-radius: 6px; }
+    .health { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .health div { padding: 12px; border-radius: 6px; background: #f8fafc; border: 1px solid var(--line); }
+    .health strong { display: block; font-size: 18px; }
+    .health span { color: var(--muted); font-size: 12px; }
+    footer { color: var(--muted); font-size: 12px; padding: 0 24px 24px; max-width: 1220px; margin: 0 auto; }
+    @media (max-width: 900px) {
+      main { padding: 16px; }
+      header { padding: 22px 18px; }
+      .metrics, .two-col, .flow, .health { grid-template-columns: 1fr; }
+      th, td { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Neon Arena GameOps Dashboard</h1>
+    <p class="subhead">Automated Python + SQLite telemetry pipeline. Generated at 2026-06-27 20:41 UTC.</p>
+  </header>
+  <main>
+    <section class="grid metrics" aria-label="headline metrics">
+      <div class="card"><h3>Daily active users</h3><div class="metric-value">247</div><div class="metric-detail">latest date 2026-06-26</div></div>
+      <div class="card"><h3>Revenue</h3><div class="metric-value">$35.94</div><div class="metric-detail">latest date 2026-06-26</div></div>
+      <div class="card"><h3>ARPDAU</h3><div class="metric-value">$0.15</div><div class="metric-detail">latest date 2026-06-26</div></div>
+      <div class="card"><h3>Payer conversion</h3><div class="metric-value">2.43%</div><div class="metric-detail">latest date 2026-06-26</div></div>
+      <div class="card"><h3>Sessions</h3><div class="metric-value">350</div><div class="metric-detail">latest date 2026-06-26</div></div>
+    </section>
+
+    <section class="card" style="margin-bottom: 16px;">
+      <h2>Automation Flow</h2>
+      <div class="flow">
+        <div class="step"><strong>1. Generate</strong><span>Synthetic players, sessions, purchases, and matches.</span></div>
+        <div class="step"><strong>2. Load</strong><span>CSV telemetry is loaded into a SQLite warehouse.</span></div>
+        <div class="step"><strong>3. Model</strong><span>SQL views calculate KPIs, cohorts, LTV, and balance.</span></div>
+        <div class="step"><strong>4. Export</strong><span>Markdown, CSV, and HTML dashboard artifacts are written.</span></div>
+        <div class="step"><strong>5. Schedule</strong><span>GitHub Actions rebuilds the report automatically.</span></div>
+      </div>
+      <div class="health"><div><strong>800</strong><span>players</span></div><div><strong>23,086</strong><span>sessions</span></div><div><strong>515</strong><span>purchases</span></div><div><strong>33,459</strong><span>matches</span></div></div>
+    </section>
+
+    <section class="grid two-col" style="margin-bottom: 16px;">
+      <div class="card">
+        <h2>Daily KPI Trend</h2>
+        
+        <svg class="chart" viewBox="0 0 860 260" role="img" aria-label="Daily active users and revenue trend">
+          <rect x="0" y="0" width="860" height="260" fill="#ffffff" />
+          <line x1="46" y1="22.0" x2="838" y2="22.0" stroke="#d9e1e8" /><line x1="46" y1="73.0" x2="838" y2="73.0" stroke="#d9e1e8" /><line x1="46" y1="124.0" x2="838" y2="124.0" stroke="#d9e1e8" /><line x1="46" y1="175.0" x2="838" y2="175.0" stroke="#d9e1e8" /><line x1="46" y1="226.0" x2="838" y2="226.0" stroke="#d9e1e8" />
+          <polyline points="46.0,47.6 106.9,49.0 167.8,31.7 228.8,22.0 289.7,43.4 350.6,42.1 411.5,63.5 472.5,55.2 533.4,55.2 594.3,37.9 655.2,35.1 716.2,44.1 777.1,68.3 838.0,55.2" fill="none" stroke="#007a78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points="46.0,66.3 106.9,66.4 167.8,109.0 228.8,38.0 289.7,132.0 350.6,22.0 411.5,105.4 472.5,210.1 533.4,55.7 594.3,57.5 655.2,25.6 716.2,22.0 777.1,217.1 838.0,162.2" fill="none" stroke="#c74e42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="46" y="252" fill="#607080" font-size="12">06-13</text>
+          <text x="798" y="252" fill="#607080" font-size="12">06-26</text>
+          <text x="8" y="30" fill="#607080" font-size="12">high</text>
+          <text x="8" y="226" fill="#607080" font-size="12">low</text>
+        </svg>
+    
+        <div class="legend"><span><i style="background: var(--teal)"></i>DAU</span><span><i style="background: var(--coral)"></i>Revenue USD</span></div>
+      </div>
+      <div class="card">
+        <h2>Acquisition Revenue</h2>
+        <div class="bar-row"><span>organic</span><div class="bar-track"><div class="bar-fill" style="width: 100.0%"></div></div><strong>$1,778</strong></div><div class="bar-row"><span>creator</span><div class="bar-track"><div class="bar-fill" style="width: 70.5%"></div></div><strong>$1,254</strong></div><div class="bar-row"><span>paid_social</span><div class="bar-track"><div class="bar-fill" style="width: 53.5%"></div></div><strong>$951</strong></div><div class="bar-row"><span>steam_event</span><div class="bar-track"><div class="bar-fill" style="width: 52.6%"></div></div><strong>$936</strong></div><div class="bar-row"><span>referral</span><div class="bar-track"><div class="bar-fill" style="width: 31.7%"></div></div><strong>$563</strong></div>
+      </div>
+    </section>
+
+    <section class="grid two-col">
+      <div class="card">
+        <h2>Character / Mode Balance Watchlist</h2>
+        <table><thead><tr><th>Mode</th><th>Character Class</th><th>Matches</th><th>Avg Damage</th><th>Win Rate Pct</th></tr></thead><tbody><tr><td>co-op</td><td>ranger</td><td>1826</td><td>1,078.00</td><td>58.21</td></tr><tr><td>co-op</td><td>vanguard</td><td>1859</td><td>1,069.00</td><td>57.02</td></tr><tr><td>co-op</td><td>shadow</td><td>1101</td><td>1,072.00</td><td>56.77</td></tr><tr><td>co-op</td><td>engineer</td><td>1305</td><td>1,078.00</td><td>56.25</td></tr><tr><td>co-op</td><td>medic</td><td>1324</td><td>1,067.00</td><td>56.04</td></tr><tr><td>arena</td><td>shadow</td><td>1228</td><td>1,074.00</td><td>55.29</td></tr><tr><td>arena</td><td>vanguard</td><td>2101</td><td>1,073.00</td><td>53.59</td></tr><tr><td>boss_rush</td><td>engineer</td><td>1082</td><td>1,076.00</td><td>46.67</td></tr></tbody></table>
+      </div>
+      <div class="card">
+        <h2>Archetype Monetization</h2>
+        <table><thead><tr><th>Archetype</th><th>Players</th><th>Avg Ltv Usd</th><th>Payer Rate Pct</th></tr></thead><tbody><tr><td>collector</td><td>185</td><td>8.87</td><td>53.51</td></tr><tr><td>social</td><td>141</td><td>7.28</td><td>46.10</td></tr><tr><td>competitive</td><td>180</td><td>6.71</td><td>46.11</td></tr><tr><td>speedrunner</td><td>108</td><td>5.59</td><td>41.67</td></tr><tr><td>casual</td><td>186</td><td>5.40</td><td>34.95</td></tr></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer>Source files: reports/summary.md and reports/tables/*.csv</footer>
+</body>
+</html>

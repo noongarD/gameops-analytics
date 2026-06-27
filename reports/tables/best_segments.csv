@@ -1,0 +1,16 @@
+platform,country,acquisition_channel,players,avg_ltv_usd,total_revenue_usd,payer_rate_pct,avg_sessions
+PC,BR,paid_social,8,18.74,149.9,75.0,26.4
+PC,JP,paid_social,9,18.65,167.89,88.89,28.0
+PC,BR,creator,7,15.71,109.94,57.14,36.3
+PC,US,referral,14,14.49,202.82,78.57,34.0
+PlayStation,US,steam_event,6,14.15,84.91,66.67,28.8
+PC,GB,creator,7,13.99,97.94,28.57,31.6
+PlayStation,PL,creator,5,11.59,57.95,60.0,30.0
+PC,ES,organic,7,10.71,74.95,57.14,34.1
+Xbox,US,referral,5,10.59,52.93,60.0,30.4
+PC,PL,steam_event,7,9.99,69.95,28.57,30.3
+PC,US,steam_event,19,9.78,185.84,52.63,26.1
+Xbox,US,organic,22,9.4,206.81,50.0,29.8
+PC,US,organic,37,9.02,333.76,48.65,26.5
+PC,CA,organic,5,8.59,42.95,60.0,31.0
+PC,US,paid_social,17,8.58,145.86,64.71,31.8

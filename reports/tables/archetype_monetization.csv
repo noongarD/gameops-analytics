@@ -1,0 +1,6 @@
+archetype,players,avg_ltv_usd,total_revenue_usd,payer_rate_pct,avg_sessions,avg_win_rate_pct
+collector,185,8.87,1640.47,53.51,28.9,51.71
+social,141,7.28,1027.1,46.1,28.4,50.69
+competitive,180,6.71,1207.77,46.11,30.8,52.63
+speedrunner,108,5.59,603.38,41.67,30.4,50.75
+casual,186,5.4,1004.13,34.95,26.5,52.33
